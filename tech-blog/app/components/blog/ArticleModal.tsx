@@ -28,6 +28,26 @@ export default function ArticleModal({ blog, onClose }: ArticleModalProps) {
   }, [onClose]);
 
   if (!blog) return null;
+  if (!blog) return null;
+
+const articleStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: blog.title,
+  description: blog.description,
+  image: blog.photo_url,
+  author: {
+    "@type": "Person",
+    name: "Tech Blog Author",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Tech Blog",
+  },
+  datePublished: blog.created_at,
+  dateModified: blog.updated_at,
+};
+
 
   return (
     <div
@@ -73,6 +93,13 @@ export default function ArticleModal({ blog, onClose }: ArticleModalProps) {
           className="prose mt-4"
           dangerouslySetInnerHTML={{ __html: blog.content_html }}
         />
+        <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(articleStructuredData),
+  }}
+/>
+
       </div>
     </div>
   );
